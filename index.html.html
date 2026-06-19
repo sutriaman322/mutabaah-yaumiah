@@ -1,0 +1,2268 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mutabaah Yaumiah - Catatan Amal Harian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg: #0a0e1a;
+        --bg-2: #131826;
+        --card: #161b2c;
+        --card-2: #1e2438;
+        --gold: #d4a574;
+        --gold-bright: #f5c98a;
+        --gold-glow: rgba(212, 165, 116, 0.4);
+        --emerald: #2d8b6f;
+        --emerald-bright: #4ade80;
+        --emerald-glow: rgba(74, 222, 128, 0.3);
+        --cream: #f4ead5;
+        --text: #e8e4d9;
+        --muted: #8b8a7e;
+        --border: rgba(212, 165, 116, 0.12);
+        --border-bright: rgba(212, 165, 116, 0.3);
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 15% 20%,
+            rgba(212, 165, 116, 0.09) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            ellipse at 85% 80%,
+            rgba(45, 139, 111, 0.11) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(20, 25, 40, 0.5) 0%,
+            transparent 70%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='rgba(212,165,116,0.045)' stroke-width='1'%3E%3Cpath d='M60 0 L72 48 L120 60 L72 72 L60 120 L48 72 L0 60 L48 48 Z'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.7;
+      }
+
+      main,
+      header,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .font-display {
+        font-family: "Cormorant Garamond", serif;
+        letter-spacing: -0.02em;
+      }
+      .font-arabic {
+        font-family: "Amiri", serif;
+        direction: rtl;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(10, 14, 26, 0.75);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(30, 36, 56, 0.55) 0%,
+          rgba(22, 27, 44, 0.55) 100%
+        );
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        border-color: var(--border-bright);
+      }
+
+      .text-gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #f5c98a 0%,
+          #d4a574 50%,
+          #b8895a 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .progress-ring {
+        transform: rotate(-90deg);
+      }
+      .progress-ring__circle {
+        transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .amalan-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.015);
+        border: 1px solid transparent;
+        transition: all 0.25s ease;
+        cursor: pointer;
+        user-select: none;
+      }
+      .amalan-item:hover {
+        background: rgba(212, 165, 116, 0.05);
+        border-color: var(--border);
+        transform: translateX(4px);
+      }
+      .amalan-item.done {
+        background: linear-gradient(
+          90deg,
+          rgba(45, 139, 111, 0.12) 0%,
+          rgba(45, 139, 111, 0.02) 100%
+        );
+        border-color: rgba(74, 222, 128, 0.2);
+      }
+
+      .check-circle {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid var(--border-bright);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .amalan-item:hover .check-circle {
+        border-color: var(--gold);
+      }
+      .amalan-item.done .check-circle {
+        background: linear-gradient(
+          135deg,
+          var(--emerald-bright),
+          var(--emerald)
+        );
+        border-color: var(--emerald-bright);
+        box-shadow: 0 0 18px var(--emerald-glow);
+      }
+      .check-circle i {
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.25s ease;
+        color: white;
+        font-size: 11px;
+      }
+      .amalan-item.done .check-circle i {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      @keyframes flame {
+        0%,
+        100% {
+          transform: scale(1) rotate(-3deg);
+        }
+        50% {
+          transform: scale(1.12) rotate(3deg);
+        }
+      }
+      .streak-flame {
+        display: inline-block;
+        animation: flame 2s ease-in-out infinite;
+        filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.5));
+      }
+
+      @keyframes float-up {
+        0% {
+          transform: translateY(0) rotate(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .particle {
+        position: fixed;
+        pointer-events: none;
+        animation: float-up 4s linear forwards;
+        z-index: 1000;
+        font-weight: 700;
+      }
+
+      .btn-gold {
+        background: linear-gradient(
+          135deg,
+          var(--gold-bright) 0%,
+          var(--gold) 100%
+        );
+        color: #1a1a1a;
+        font-weight: 600;
+        padding: 11px 22px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px var(--gold-glow);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid var(--border-bright);
+        color: var(--text);
+        padding: 10px 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-ghost:hover {
+        background: rgba(212, 165, 116, 0.08);
+        border-color: var(--gold);
+      }
+
+      .input-field {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 11px 14px;
+        color: var(--text);
+        font-family: inherit;
+        width: 100%;
+        transition: all 0.2s ease;
+        font-size: 14px;
+      }
+      .input-field:focus {
+        outline: none;
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 0 3px var(--gold-glow);
+      }
+      .input-field::placeholder {
+        color: rgba(139, 138, 126, 0.6);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, var(--card-2), var(--card));
+        border: 1px solid var(--gold);
+        border-radius: 14px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transform: translateY(150%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        max-width: 320px;
+      }
+      .toast.show {
+        transform: translateY(0);
+      }
+
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--gold);
+        max-width: 200px;
+        margin: 0 auto;
+      }
+      .ornament::before,
+      .ornament::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-bright),
+          transparent
+        );
+      }
+
+      .bismillah-text {
+        background: linear-gradient(
+          135deg,
+          #f5c98a 0%,
+          #d4a574 50%,
+          #f5c98a 100%
+        );
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 5s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .stat-number {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+
+      .day-dot {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: var(--muted);
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .day-dot.has-data {
+        background: linear-gradient(
+          135deg,
+          rgba(45, 139, 111, 0.2),
+          rgba(45, 139, 111, 0.05)
+        );
+        border-color: rgba(74, 222, 128, 0.3);
+        color: var(--emerald-bright);
+      }
+      .day-dot.today {
+        border-color: var(--gold);
+        background: linear-gradient(
+          135deg,
+          rgba(212, 165, 116, 0.2),
+          rgba(212, 165, 116, 0.05)
+        );
+        color: var(--gold-bright);
+        box-shadow: 0 0 0 2px rgba(212, 165, 116, 0.15);
+      }
+      .day-dot.full {
+        background: linear-gradient(
+          135deg,
+          var(--emerald),
+          rgba(45, 139, 111, 0.5)
+        );
+        border-color: var(--emerald-bright);
+        color: white;
+        box-shadow: 0 0 12px var(--emerald-glow);
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-bright);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--gold);
+      }
+      ::selection {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-up {
+        animation: fadeUp 0.6s ease-out both;
+      }
+
+      .glow-gold {
+        box-shadow: 0 0 60px rgba(212, 165, 116, 0.15);
+      }
+
+      .cat-progress {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+      }
+      .cat-progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          var(--gold-bright),
+          var(--emerald-bright)
+        );
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 16, 0.8);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-backdrop.hidden {
+        display: none;
+      }
+      .modal-content {
+        animation: fadeUp 0.4s ease-out;
+      }
+
+      .verse-card {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 165, 116, 0.08),
+          rgba(45, 139, 111, 0.05)
+        );
+        border: 1px solid var(--border-bright);
+        border-radius: 16px;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .verse-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(212, 165, 116, 0.15),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .category-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 768px) {
+        .stat-number {
+          font-size: 1.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-800 flex items-center justify-center shadow-lg shadow-amber-700/30"
+          >
+            <i class="fas fa-star-and-crescent text-slate-900 text-lg"></i>
+          </div>
+          <div>
+            <h1
+              class="font-display text-lg md:text-xl font-semibold tracking-wide leading-tight"
+            >
+              Mutabaah Yaumiah
+            </h1>
+            <p class="text-[11px] md:text-xs text-amber-300/70 font-medium">
+              Keluarga Banjar Patroman
+            </p>
+            <p class="text-[10px] text-slate-400/60">Catatan Amal Harian</p>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#hari-ini" class="hover:text-amber-300 transition"
+            >Hari Ini</a
+          >
+          <a href="#amalan" class="hover:text-amber-300 transition">Amalan</a>
+          <a href="#statistik" class="hover:text-amber-300 transition"
+            >Statistik</a
+          >
+          <a href="#refleksi" class="hover:text-amber-300 transition"
+            >Refleksi</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:block text-right">
+            <div id="gregorian-date" class="text-sm font-medium">-</div>
+            <div id="hijri-date" class="text-xs text-amber-300/70">-</div>
+          </div>
+          <button
+            id="reset-btn"
+            class="btn-ghost"
+            style="padding: 10px 14px"
+            title="Reset data"
+          >
+            <i class="fas fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hari-ini" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+        <div class="text-center mb-10 fade-up">
+          <p class="font-arabic text-3xl md:text-4xl bismillah-text mb-2">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+          <p class="text-xs text-amber-300/60 tracking-widest uppercase">
+            Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-1 fade-up" style="animation-delay: 0.1s">
+            <p class="text-amber-300/70 text-sm mb-2" id="greeting-time">
+              Assalamualaikum
+            </p>
+            <h2
+              class="font-display text-5xl md:text-6xl font-semibold mb-3 leading-tight"
+            >
+              <span class="text-gold-gradient">Sahabat</span
+              ><span class="text-amber-200/80">,</span>
+            </h2>
+            <p class="text-slate-300/80 text-base leading-relaxed mb-2">
+              Mari kita isi hari ini dengan amal kebaikan. Setiap catatan adalah
+              langkah menuju ridha-Nya.
+            </p>
+            <p class="text-xs text-amber-300/60 italic mb-6">
+              "Barangsiapa yang Allah kehendaki kebaikan, Dia akan pahamkan dia
+              dalam urusan agama." - HR. Bukhari & Muslim
+            </p>
+            <div class="flex gap-3 flex-wrap">
+              <button id="start-btn" class="btn-gold">
+                <i class="fas fa-list-check"></i> Mulai Mencatat
+              </button>
+              <button id="add-amalan-btn" class="btn-ghost">
+                <i class="fas fa-plus"></i> Tambah Amalan
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-1 flex justify-center fade-up"
+            style="animation-delay: 0.2s"
+          >
+            <div
+              class="relative w-72 h-72 md:w-80 md:h-80 glow-gold rounded-full"
+            >
+              <svg class="progress-ring w-full h-full" viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient
+                    id="progress-gradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#f5c98a" />
+                    <stop offset="50%" stop-color="#d4a574" />
+                    <stop offset="100%" stop-color="#4ade80" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="85"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.04)"
+                  stroke-width="4"
+                />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="75"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.04)"
+                  stroke-width="2"
+                />
+                <circle
+                  id="progress-circle"
+                  class="progress-ring__circle"
+                  cx="100"
+                  cy="100"
+                  r="85"
+                  fill="none"
+                  stroke="url(#progress-gradient)"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-dasharray="534.07"
+                  stroke-dashoffset="534.07"
+                />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="65"
+                  fill="none"
+                  stroke="rgba(212,165,116,0.2)"
+                  stroke-width="1"
+                  stroke-dasharray="2 4"
+                />
+              </svg>
+              <div
+                class="absolute inset-0 flex flex-col items-center justify-center text-center"
+              >
+                <div
+                  class="font-display text-6xl font-semibold text-gold-gradient"
+                  id="progress-percent"
+                >
+                  0%
+                </div>
+                <div
+                  class="text-xs text-amber-300/60 tracking-widest uppercase mt-1"
+                >
+                  Hari Ini
+                </div>
+                <div class="text-sm text-slate-300/70 mt-2">
+                  <span
+                    id="completed-count"
+                    class="text-amber-200 font-semibold"
+                    >0</span
+                  >
+                  <span class="text-slate-400/60">/</span>
+                  <span id="total-count">0</span>
+                  <span class="text-slate-400/60 text-xs">amalan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-1 space-y-3 fade-up"
+            style="animation-delay: 0.3s"
+          >
+            <div class="card p-5 flex items-center justify-between">
+              <div>
+                <div
+                  class="text-xs text-amber-300/60 tracking-widest uppercase mb-1"
+                >
+                  Streak
+                </div>
+                <div class="stat-number text-gold-gradient" id="streak-days">
+                  0
+                </div>
+                <div class="text-xs text-slate-300/60 mt-1">hari beruntun</div>
+              </div>
+              <div class="text-5xl streak-flame">&#128293;</div>
+            </div>
+
+            <div class="card p-5 flex items-center justify-between">
+              <div>
+                <div
+                  class="text-xs text-amber-300/60 tracking-widest uppercase mb-1"
+                >
+                  Rata-rata Mingguan
+                </div>
+                <div class="stat-number text-emerald-300" id="weekly-avg">
+                  0%
+                </div>
+                <div class="text-xs text-slate-300/60 mt-1">
+                  7 hari terakhir
+                </div>
+              </div>
+              <i class="fas fa-chart-line text-4xl text-emerald-400/40"></i>
+            </div>
+
+            <div class="card p-5 flex items-center justify-between">
+              <div>
+                <div
+                  class="text-xs text-amber-300/60 tracking-widest uppercase mb-1"
+                >
+                  Total Amalan
+                </div>
+                <div class="stat-number text-amber-200" id="total-amalan">
+                  0
+                </div>
+                <div class="text-xs text-slate-300/60 mt-1">
+                  sepanjang waktu
+                </div>
+              </div>
+              <i class="fas fa-star text-4xl text-amber-400/40"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="verse-card mt-8 fade-up" style="animation-delay: 0.4s">
+          <div class="flex items-start gap-4 relative" style="z-index: 1">
+            <div
+              class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/30 to-emerald-600/20 flex items-center justify-center flex-shrink-0 border border-amber-500/20"
+            >
+              <i class="fas fa-book-open text-amber-300"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div
+                class="text-xs text-amber-300/60 tracking-widest uppercase mb-2"
+              >
+                Ayat Hari Ini
+              </div>
+              <p
+                class="font-arabic text-2xl md:text-3xl text-amber-100 mb-3 leading-loose"
+                id="verse-arabic"
+              >
+                -
+              </p>
+              <p
+                class="text-sm md:text-base text-slate-200/90 mb-2"
+                id="verse-translation"
+              >
+                -
+              </p>
+              <p class="text-xs text-amber-300/70" id="verse-source">-</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="amalan" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="ornament mb-8">
+          <i class="fas fa-star-and-crescent"></i>
+        </div>
+        <div class="text-center mb-10">
+          <h2 class="font-display text-4xl md:text-5xl font-semibold mb-3">
+            Amalan <span class="text-gold-gradient">Yaumiah</span>
+          </h2>
+          <p class="text-slate-300/70">
+            Tandai amalan yang telah dilaksanakan hari ini
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-5" id="amalan-container"></div>
+      </section>
+
+      <section id="statistik" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="ornament mb-8">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <div class="text-center mb-10">
+          <h2 class="font-display text-4xl md:text-5xl font-semibold mb-3">
+            Statistik <span class="text-gold-gradient">Perjalanan</span>
+          </h2>
+          <p class="text-slate-300/70">Pantau konsistensi ibadahmu</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 card p-6">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="font-display text-2xl font-semibold">
+                  Progres 7 Hari
+                </h3>
+                <p class="text-xs text-slate-300/60">
+                  Persentase amalan yang diselesaikan
+                </p>
+              </div>
+            </div>
+            <div style="height: 240px"><canvas id="weekly-chart"></canvas></div>
+          </div>
+
+          <div class="card p-6">
+            <h3 class="font-display text-2xl font-semibold mb-1">Kategori</h3>
+            <p class="text-xs text-slate-300/60 mb-6">
+              Progres hari ini per kategori
+            </p>
+            <div id="category-breakdown" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <div class="card p-6 mt-5">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3"
+          >
+            <div>
+              <h3 class="font-display text-2xl font-semibold">
+                Kalender Konsistensi
+              </h3>
+              <p class="text-xs text-slate-300/60">30 hari terakhir</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded bg-slate-700/60"></div>
+                <span class="text-slate-300/60">Kosong</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div
+                  class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400/60"
+                ></div>
+                <span class="text-slate-300/60">Hari ini</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded bg-emerald-500/30"></div>
+                <span class="text-slate-300/60">Sebagian</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded bg-emerald-500"></div>
+                <span class="text-slate-300/60">Sempurna</span>
+              </div>
+            </div>
+          </div>
+          <div
+            id="calendar-grid"
+            class="grid grid-cols-7 sm:grid-cols-10 gap-2"
+          ></div>
+        </div>
+      </section>
+
+      <section id="refleksi" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="ornament mb-8">
+          <i class="fas fa-feather"></i>
+        </div>
+        <div class="text-center mb-10">
+          <h2 class="font-display text-4xl md:text-5xl font-semibold mb-3">
+            Refleksi <span class="text-gold-gradient">Diri</span>
+          </h2>
+          <p class="text-slate-300/70 italic">
+            "Hitung-hitunglah diri kalian sebelum kalian dihitung." - Umar bin
+            Khattab
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-11 h-11 rounded-xl bg-emerald-500/15 flex items-center justify-center border border-emerald-500/20"
+              >
+                <i class="fas fa-heart text-emerald-400"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-semibold">
+                  Syukur Hari Ini
+                </h3>
+                <p class="text-xs text-slate-300/60">
+                  Apa yang membuatmu bersyukur hari ini?
+                </p>
+              </div>
+            </div>
+            <textarea
+              id="gratitude-input"
+              class="input-field h-32 resize-none"
+              placeholder="Tulis hal-hal yang membuatmu bersyukur..."
+            ></textarea>
+          </div>
+
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-11 h-11 rounded-xl bg-amber-500/15 flex items-center justify-center border border-amber-500/20"
+              >
+                <i class="fas fa-lightbulb text-amber-400"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-semibold">
+                  Evaluasi & Niat
+                </h3>
+                <p class="text-xs text-slate-300/60">
+                  Apa yang dapat diperbaiki besok?
+                </p>
+              </div>
+            </div>
+            <textarea
+              id="evaluation-input"
+              class="input-field h-32 resize-none"
+              placeholder="Tulis evaluasi dan niat perbaikan untuk besok..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="mt-5 card p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-500/15 flex items-center justify-center border border-blue-500/20"
+            >
+              <i class="fas fa-pen-to-square text-blue-300"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-semibold">
+                Catatan Tambahan
+              </h3>
+              <p class="text-xs text-slate-300/60">
+                Hal yang ingin diingat atau direnungkan
+              </p>
+            </div>
+          </div>
+          <textarea
+            id="notes-input"
+            class="input-field h-24 resize-none"
+            placeholder="Catatan bebas..."
+          ></textarea>
+          <p class="text-xs text-amber-300/50 mt-3 flex items-center gap-2">
+            <i class="fas fa-shield-halved"></i> Semua catatan tersimpan
+            otomatis di perangkat Anda
+          </p>
+        </div>
+      </section>
+
+      <footer
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-12 mt-8 border-t border-amber-500/10"
+      >
+        <div class="text-center">
+          <div class="ornament mb-6">
+            <i class="fas fa-star-and-crescent"></i>
+          </div>
+          <p
+            class="font-arabic text-2xl md:text-3xl text-gold-gradient mb-3 leading-loose"
+          >
+            رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ
+          </p>
+          <p
+            class="text-sm md:text-base text-slate-300/70 italic mb-6 max-w-xl mx-auto"
+          >
+            "Ya Tuhan kami, terimalah amal dari kami. Sesungguhnya Engkau Maha
+            Mendengar lagi Maha Mengetahui."
+            <span class="block text-xs text-amber-300/60 mt-1"
+              >(QS. Al-Baqarah: 127)</span
+            >
+          </p>
+          <div class="text-xs text-amber-300/60 mt-4">
+            <p class="font-medium tracking-wide">Keluarga Banjar Patroman</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast">
+      <i
+        id="toast-icon"
+        class="fas fa-check-circle text-emerald-400 text-xl"
+      ></i>
+      <div>
+        <div id="toast-title" class="font-semibold text-sm">Tersimpan</div>
+        <div id="toast-message" class="text-xs text-slate-300/70"></div>
+      </div>
+    </div>
+
+    <div id="custom-modal" class="modal-backdrop hidden">
+      <div class="modal-content card p-6 max-w-md w-full">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="font-display text-2xl font-semibold">Tambah Amalan</h3>
+          <button
+            id="close-custom-modal"
+            class="text-slate-400 hover:text-amber-300 transition"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label
+              class="text-xs text-amber-300/70 uppercase tracking-wider mb-1.5 block"
+              >Nama Amalan</label
+            >
+            <input
+              id="custom-name"
+              class="input-field"
+              placeholder="Contoh: Shalat Malam"
+              maxlength="50"
+            />
+          </div>
+          <div>
+            <label
+              class="text-xs text-amber-300/70 uppercase tracking-wider mb-1.5 block"
+              >Kategori</label
+            >
+            <select id="custom-category" class="input-field">
+              <option value="wajib">Wajib</option>
+              <option value="sunnah">Sunnah</option>
+              <option value="dzikir">Dzikir & Doa</option>
+              <option value="sosial">Sosial & Akhlak</option>
+            </select>
+          </div>
+          <div>
+            <label
+              class="text-xs text-amber-300/70 uppercase tracking-wider mb-1.5 block"
+              >Ikon (Font Awesome)</label
+            >
+            <input
+              id="custom-icon"
+              class="input-field"
+              placeholder="fa-star"
+              value="fa-star"
+            />
+            <p class="text-xs text-slate-400/50 mt-1">
+              Contoh: fa-star, fa-heart, fa-book, fa-moon
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button
+            id="cancel-custom-modal"
+            class="btn-ghost flex-1 justify-center"
+          >
+            Batal
+          </button>
+          <button
+            id="save-custom-amalan"
+            class="btn-gold flex-1 justify-center"
+          >
+            <i class="fas fa-check"></i> Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reset-modal" class="modal-backdrop hidden">
+      <div class="modal-content card p-6 max-w-md w-full">
+        <div class="flex items-center gap-3 mb-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-red-500/15 flex items-center justify-center border border-red-500/20"
+          >
+            <i class="fas fa-triangle-exclamation text-red-400 text-xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-semibold">Reset Semua Data?</h3>
+        </div>
+        <p class="text-sm text-slate-300/70 mb-6">
+          Semua catatan amalan, statistik, dan refleksi akan dihapus permanen.
+          Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div class="flex gap-3">
+          <button id="cancel-reset" class="btn-ghost flex-1 justify-center">
+            Batal
+          </button>
+          <button
+            id="confirm-reset"
+            class="btn-gold flex-1 justify-center"
+            style="
+              background: linear-gradient(135deg, #f87171, #dc2626);
+              color: white;
+            "
+          >
+            <i class="fas fa-trash"></i> Ya, Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="delete-modal" class="modal-backdrop hidden">
+      <div class="modal-content card p-6 max-w-md w-full">
+        <div class="flex items-center gap-3 mb-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-red-500/15 flex items-center justify-center border border-red-500/20"
+          >
+            <i class="fas fa-trash text-red-400 text-xl"></i>
+          </div>
+          <h3 class="font-display text-2xl font-semibold">Hapus Amalan?</h3>
+        </div>
+        <p class="text-sm text-slate-300/70 mb-6" id="delete-message">
+          Amalan ini akan dihapus dari daftar.
+        </p>
+        <div class="flex gap-3">
+          <button id="cancel-delete" class="btn-ghost flex-1 justify-center">
+            Batal
+          </button>
+          <button
+            id="confirm-delete"
+            class="btn-gold flex-1 justify-center"
+            style="
+              background: linear-gradient(135deg, #f87171, #dc2626);
+              color: white;
+            "
+          >
+            <i class="fas fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ============ DATA DEFAULT ============
+      var DEFAULT_AMALAN = [
+        {
+          id: "subuh",
+          name: "Shalat Subuh (Berjamaah)",
+          category: "wajib",
+          icon: "fa-mosque",
+        },
+        {
+          id: "dzuhur",
+          name: "Shalat Dzuhur (Berjamaah)",
+          category: "wajib",
+          icon: "fa-mosque",
+        },
+        {
+          id: "ashar",
+          name: "Shalat Ashar (Berjamaah)",
+          category: "wajib",
+          icon: "fa-mosque",
+        },
+        {
+          id: "maghrib",
+          name: "Shalat Maghrib (Berjamaah)",
+          category: "wajib",
+          icon: "fa-mosque",
+        },
+        {
+          id: "isya",
+          name: "Shalat Isya (Berjamaah)",
+          category: "wajib",
+          icon: "fa-mosque",
+        },
+        {
+          id: "dhuha",
+          name: "Shalat Dhuha",
+          category: "sunnah",
+          icon: "fa-sun",
+        },
+        {
+          id: "tahajud",
+          name: "Shalat Tahajud",
+          category: "sunnah",
+          icon: "fa-moon",
+        },
+        {
+          id: "tilawah",
+          name: "Tilawah Al-Quran",
+          category: "sunnah",
+          icon: "fa-book",
+        },
+        {
+          id: "puasa",
+          name: "Puasa Sunnah",
+          category: "sunnah",
+          icon: "fa-utensils",
+        },
+        {
+          id: "dzikir-pagi",
+          name: "Dzikir Pagi",
+          category: "dzikir",
+          icon: "fa-cloud-sun",
+        },
+        {
+          id: "dzikir-sore",
+          name: "Dzikir Sore",
+          category: "dzikir",
+          icon: "fa-cloud-moon",
+        },
+        {
+          id: "shalawat",
+          name: "Shalawat 100x",
+          category: "dzikir",
+          icon: "fa-hands-praying",
+        },
+        {
+          id: "istighfar",
+          name: "Istighfar 100x",
+          category: "dzikir",
+          icon: "fa-heart",
+        },
+        {
+          id: "silaturahmi",
+          name: "Silaturahmi",
+          category: "sosial",
+          icon: "fa-people-arrows",
+        },
+        {
+          id: "shadaqah",
+          name: "Shadaqah",
+          category: "sosial",
+          icon: "fa-hand-holding-heart",
+        },
+        {
+          id: "salam",
+          name: "Menyebarkan Salam",
+          category: "sosial",
+          icon: "fa-hand-peace",
+        },
+      ];
+
+      var CATEGORY_INFO = {
+        wajib: {
+          label: "Wajib",
+          icon: "fa-star",
+          color: "rgba(229, 115, 115, 0.15)",
+          text: "#f5a4a4",
+        },
+        sunnah: {
+          label: "Sunnah",
+          icon: "fa-sun",
+          color: "rgba(212, 165, 116, 0.15)",
+          text: "#f5c98a",
+        },
+        dzikir: {
+          label: "Dzikir & Doa",
+          icon: "fa-bezier-curve",
+          color: "rgba(96, 165, 250, 0.15)",
+          text: "#93c5fd",
+        },
+        sosial: {
+          label: "Sosial & Akhlak",
+          icon: "fa-hands-holding",
+          color: "rgba(74, 222, 128, 0.15)",
+          text: "#86efac",
+        },
+      };
+
+      var VERSES = [
+        {
+          arabic: "إِنَّ أَجْرَكَ عَلَى اللَّهِ",
+          translation: "Sesungguhnya pahalamu (hanya) disisi Allah.",
+          source: "QS. Al-Lail: 5",
+        },
+        {
+          arabic: "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ",
+          translation:
+            "Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya.",
+          source: "QS. An-Najm: 39",
+        },
+        {
+          arabic: "وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ",
+          translation:
+            'Dan katakanlah: "Bekerjalah kamu, maka Allah dan Rasul-Nya serta orang-orang mukmin akan melihat pekerjaanmu."',
+          source: "QS. At-Taubah: 105",
+        },
+        {
+          arabic:
+            "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+          translation:
+            "Karena itu, ingatlah kamu kepada-Ku niscaya Aku ingat (pula) kepadamu, dan bersyukurlah kepada-Ku, dan janganlah kamu mengingkari (nikmat)-Ku.",
+          source: "QS. Al-Baqarah: 152",
+        },
+        {
+          arabic: "وَأَقِمِ الصَّلَاةَ لِذِكْرِي",
+          translation: "Dan dirikanlah shalat untuk mengingat-Ku.",
+          source: "QS. Thaha: 14",
+        },
+        {
+          arabic: "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا",
+          translation:
+            "Dan orang-orang yang berusaha dengan sungguh-sungguh karena (mencari keridhaan) Kami, niscaya Kami tunjukkan kepada mereka jalan-jalan Kami.",
+          source: "QS. Al-Ankabut: 69",
+        },
+        {
+          arabic: "مَنْ عَمِلَ صَالِحًا فَلِنَفْسِهِ",
+          translation:
+            "Barangsiapa yang mengerjakan amal saleh maka (pahalanya) untuk dirinya sendiri.",
+          source: "QS. Fushshilat: 46",
+        },
+      ];
+
+      var amalanList = [];
+      var progressData = {};
+      var reflections = {};
+      var weeklyChart = null;
+      var pendingDeleteId = null;
+
+      // ============ UTILITIES ============
+      function todayKey() {
+        return dateKey(new Date());
+      }
+
+      function dateKey(d) {
+        return (
+          d.getFullYear() +
+          "-" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(d.getDate()).padStart(2, "0")
+        );
+      }
+
+      function getGreeting() {
+        var h = new Date().getHours();
+        if (h < 4) return "Selamat malam, wahai pencari ridha Ilahi";
+        if (h < 11) return "Selamat pagi, semoga harimu penuh berkah";
+        if (h < 15) return "Selamat siang, mari terus beramal";
+        if (h < 18) return "Selamat sore, jangan lupa dzikir sore";
+        return "Selamat malam, semoga Allah mengumpulkan kita dalam kebaikan";
+      }
+
+      function getHijriDate() {
+        try {
+          return (
+            new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            }).format(new Date()) + " H"
+          );
+        } catch (e) {
+          try {
+            return (
+              new Intl.DateTimeFormat("id-ID-u-ca-islamic", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              }).format(new Date()) + " H"
+            );
+          } catch (e2) {
+            return "";
+          }
+        }
+      }
+
+      function getGregorianDate() {
+        return new Intl.DateTimeFormat("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date());
+      }
+
+      function getDailyVerse() {
+        var dayOfYear = Math.floor(
+          (Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000,
+        );
+        return VERSES[dayOfYear % VERSES.length];
+      }
+
+      function deepCopy(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      // ============ STORAGE ============
+      function loadData() {
+        try {
+          var saved = localStorage.getItem("mutabaah_amalan_list");
+          amalanList = saved ? JSON.parse(saved) : deepCopy(DEFAULT_AMALAN);
+          progressData = JSON.parse(
+            localStorage.getItem("mutabaah_progress") || "{}",
+          );
+          reflections = JSON.parse(
+            localStorage.getItem("mutabaah_reflections") || "{}",
+          );
+        } catch (e) {
+          amalanList = deepCopy(DEFAULT_AMALAN);
+          progressData = {};
+          reflections = {};
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(
+            "mutabaah_amalan_list",
+            JSON.stringify(amalanList),
+          );
+          localStorage.setItem(
+            "mutabaah_progress",
+            JSON.stringify(progressData),
+          );
+          localStorage.setItem(
+            "mutabaah_reflections",
+            JSON.stringify(reflections),
+          );
+        } catch (e) {
+          console.warn("Save failed", e);
+        }
+      }
+
+      // ============ RENDER AMALAN ============
+      function renderAmalan() {
+        var container = document.getElementById("amalan-container");
+        if (!container) return;
+
+        var categories = ["wajib", "sunnah", "dzikir", "sosial"];
+        var todayData = progressData[todayKey()] || {};
+        var html = "";
+
+        for (var ci = 0; ci < categories.length; ci++) {
+          var cat = categories[ci];
+          var info = CATEGORY_INFO[cat];
+          var items = [];
+          for (var ai = 0; ai < amalanList.length; ai++) {
+            if (amalanList[ai].category === cat) items.push(amalanList[ai]);
+          }
+          if (items.length === 0) continue;
+
+          var doneCount = 0;
+          for (var di = 0; di < items.length; di++) {
+            if (todayData[items[di].id]) doneCount++;
+          }
+          var pct = items.length
+            ? Math.round((doneCount / items.length) * 100)
+            : 0;
+
+          html += '<div class="card p-6">';
+          html += '<div class="flex items-center justify-between mb-5">';
+          html += '<div class="flex items-center gap-3">';
+          html +=
+            '<div class="w-12 h-12 rounded-xl flex items-center justify-center border" style="background: ' +
+            info.color +
+            "; border-color: " +
+            info.color +
+            '">';
+          html +=
+            '<i class="fas ' +
+            info.icon +
+            '" style="color: ' +
+            info.text +
+            '"></i>';
+          html += "</div>";
+          html += "<div>";
+          html +=
+            '<h3 class="font-display text-xl font-semibold">' +
+            info.label +
+            "</h3>";
+          html +=
+            '<p class="text-xs text-slate-300/60">' +
+            doneCount +
+            " dari " +
+            items.length +
+            " selesai</p>";
+          html += "</div></div>";
+          html +=
+            '<div class="text-right"><div class="font-display text-3xl font-semibold text-gold-gradient">' +
+            pct +
+            '<span class="text-base">%</span></div></div>';
+          html += '</div><div class="space-y-1.5">';
+
+          for (var ii = 0; ii < items.length; ii++) {
+            var item = items[ii];
+            var done = todayData[item.id];
+            html +=
+              '<div class="amalan-item' +
+              (done ? " done" : "") +
+              '" data-id="' +
+              item.id +
+              '">';
+            html +=
+              '<div class="check-circle"><i class="fas fa-check"></i></div>';
+            html +=
+              '<i class="fas ' +
+              item.icon +
+              ' text-amber-300/60 w-5 text-center text-sm"></i>';
+            html +=
+              '<span class="flex-1 text-sm ' +
+              (done ? "line-through text-slate-400/60" : "text-slate-200") +
+              '">' +
+              item.name +
+              "</span>";
+            if (item.custom) {
+              html +=
+                '<button class="delete-amalan text-slate-400/40 hover:text-red-400 transition px-2" data-id="' +
+                item.id +
+                '"><i class="fas fa-trash text-xs"></i></button>';
+            }
+            html += "</div>";
+          }
+
+          html += "</div></div>";
+        }
+
+        if (html === "") {
+          html =
+            '<div class="card p-8 text-center text-slate-300/60"><i class="fas fa-inbox text-4xl mb-3 text-amber-300/40"></i><p>Belum ada amalan. Klik "Tambah Amalan" untuk memulai.</p></div>';
+        }
+
+        container.innerHTML = html;
+
+        var items = container.querySelectorAll(".amalan-item");
+        for (var i = 0; i < items.length; i++) {
+          (function (el) {
+            el.addEventListener("click", function (e) {
+              if (e.target.closest(".delete-amalan")) return;
+              toggleAmalan(el.dataset.id);
+            });
+          })(items[i]);
+        }
+
+        var deleteBtns = container.querySelectorAll(".delete-amalan");
+        for (var j = 0; j < deleteBtns.length; j++) {
+          (function (el) {
+            el.addEventListener("click", function (e) {
+              e.stopPropagation();
+              openDeleteModal(el.dataset.id);
+            });
+          })(deleteBtns[j]);
+        }
+      }
+
+      function toggleAmalan(id) {
+        var key = todayKey();
+        if (!progressData[key]) progressData[key] = {};
+        progressData[key][id] = !progressData[key][id];
+        if (!progressData[key][id]) delete progressData[key][id];
+        saveData();
+        renderAll();
+
+        if (progressData[key][id]) {
+          var amalan = null;
+          for (var i = 0; i < amalanList.length; i++) {
+            if (amalanList[i].id === id) {
+              amalan = amalanList[i];
+              break;
+            }
+          }
+          if (amalan) {
+            showToast(
+              "Amalan Tercatat",
+              amalan.name + " - semoga diterima Allah",
+              "success",
+            );
+            spawnParticle();
+          }
+
+          var total = amalanList.length;
+          var done = 0;
+          for (var k in progressData[key]) {
+            if (progressData[key][k]) {
+              for (var m = 0; m < amalanList.length; m++) {
+                if (amalanList[m].id === k) {
+                  done++;
+                  break;
+                }
+              }
+            }
+          }
+          if (done === total && total > 0) {
+            setTimeout(function () {
+              showToast(
+                "Alhamdulillah!",
+                "Semua amalan hari ini telah diselesaikan!",
+                "celebrate",
+              );
+              celebrateCompletion();
+            }, 400);
+          }
+        }
+      }
+
+      function openDeleteModal(id) {
+        pendingDeleteId = id;
+        var amalan = null;
+        for (var i = 0; i < amalanList.length; i++) {
+          if (amalanList[i].id === id) {
+            amalan = amalanList[i];
+            break;
+          }
+        }
+        if (amalan) {
+          document.getElementById("delete-message").textContent =
+            '"' + amalan.name + '" akan dihapus dari daftar.';
+        }
+        document.getElementById("delete-modal").classList.remove("hidden");
+      }
+
+      function closeDeleteModal() {
+        pendingDeleteId = null;
+        document.getElementById("delete-modal").classList.add("hidden");
+      }
+
+      function confirmDeleteAmalan() {
+        if (!pendingDeleteId) return;
+        amalanList = amalanList.filter(function (a) {
+          return a.id !== pendingDeleteId;
+        });
+        for (var k in progressData) {
+          if (progressData[k][pendingDeleteId])
+            delete progressData[k][pendingDeleteId];
+        }
+        saveData();
+        closeDeleteModal();
+        renderAll();
+        showToast("Amalan Dihapus", "Amalan telah dihapus dari daftar", "info");
+      }
+
+      // ============ PROGRESS ============
+      function updateProgress() {
+        var key = todayKey();
+        var todayData = progressData[key] || {};
+        var total = amalanList.length;
+        var done = 0;
+        for (var k in todayData) {
+          if (todayData[k]) {
+            for (var i = 0; i < amalanList.length; i++) {
+              if (amalanList[i].id === k) {
+                done++;
+                break;
+              }
+            }
+          }
+        }
+        var pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById("progress-percent").textContent = pct + "%";
+        document.getElementById("completed-count").textContent = done;
+        document.getElementById("total-count").textContent = total;
+
+        var circle = document.getElementById("progress-circle");
+        var radius = 85;
+        var circumference = 2 * Math.PI * radius;
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset =
+          circumference - (pct / 100) * circumference;
+      }
+
+      // ============ STATS ============
+      function calculateStreak() {
+        var dates = Object.keys(progressData).sort();
+        if (dates.length === 0) return 0;
+
+        var streak = 0;
+        var today = new Date();
+        var foundStart = false;
+
+        for (var i = 0; i < 365; i++) {
+          var d = new Date(today);
+          d.setDate(d.getDate() - i);
+          var key = dateKey(d);
+          var data = progressData[key];
+          var hasData = false;
+          if (data) {
+            for (var k in data) {
+              if (data[k]) {
+                for (var j = 0; j < amalanList.length; j++) {
+                  if (amalanList[j].id === k) {
+                    hasData = true;
+                    break;
+                  }
+                }
+              }
+              if (hasData) break;
+            }
+          }
+
+          if (hasData) {
+            streak++;
+            foundStart = true;
+          } else if (i === 0) {
+            continue;
+          } else if (foundStart) {
+            break;
+          }
+        }
+
+        return streak;
+      }
+
+      function calculateWeeklyAvg() {
+        var today = new Date();
+        var total = 0;
+        var count = 0;
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(today);
+          d.setDate(d.getDate() - i);
+          var key = dateKey(d);
+          var data = progressData[key];
+          count++;
+          if (data && amalanList.length > 0) {
+            var done = 0;
+            for (var k in data) {
+              if (data[k]) {
+                for (var j = 0; j < amalanList.length; j++) {
+                  if (amalanList[j].id === k) {
+                    done++;
+                    break;
+                  }
+                }
+              }
+            }
+            total += done / amalanList.length;
+          }
+        }
+        return Math.round((total / count) * 100);
+      }
+
+      function calculateTotalAmalan() {
+        var total = 0;
+        for (var dateKey_ in progressData) {
+          var d = progressData[dateKey_];
+          for (var k in d) {
+            if (d[k]) {
+              for (var j = 0; j < amalanList.length; j++) {
+                if (amalanList[j].id === k) {
+                  total++;
+                  break;
+                }
+              }
+            }
+          }
+        }
+        return total;
+      }
+
+      function updateStats() {
+        document.getElementById("streak-days").textContent = calculateStreak();
+        document.getElementById("weekly-avg").textContent =
+          calculateWeeklyAvg() + "%";
+        document.getElementById("total-amalan").textContent =
+          calculateTotalAmalan();
+      }
+
+      // ============ WEEKLY CHART ============
+      function renderWeeklyChart() {
+        var canvas = document.getElementById("weekly-chart");
+        if (!canvas) return;
+        if (typeof Chart === "undefined") return;
+
+        var ctx = canvas.getContext("2d");
+        var today = new Date();
+        var labels = [];
+        var data = [];
+        var dayNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+        for (var i = 6; i >= 0; i--) {
+          var d = new Date(today);
+          d.setDate(d.getDate() - i);
+          var key = dateKey(d);
+          labels.push(dayNames[d.getDay()] + " " + d.getDate());
+          var dayData = progressData[key];
+          if (dayData && amalanList.length > 0) {
+            var done = 0;
+            for (var k in dayData) {
+              if (dayData[k]) {
+                for (var j = 0; j < amalanList.length; j++) {
+                  if (amalanList[j].id === k) {
+                    done++;
+                    break;
+                  }
+                }
+              }
+            }
+            data.push(Math.round((done / amalanList.length) * 100));
+          } else {
+            data.push(0);
+          }
+        }
+
+        var gradient = ctx.createLinearGradient(0, 0, 0, 240);
+        gradient.addColorStop(0, "rgba(245, 201, 138, 0.9)");
+        gradient.addColorStop(1, "rgba(74, 222, 128, 0.7)");
+
+        if (weeklyChart) weeklyChart.destroy();
+
+        weeklyChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Penyelesaian",
+                data: data,
+                backgroundColor: gradient,
+                borderRadius: 8,
+                borderSkipped: false,
+                maxBarThickness: 48,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#1a1f30",
+                borderColor: "#d4a574",
+                borderWidth: 1,
+                titleColor: "#f5c98a",
+                bodyColor: "#e8e4d9",
+                padding: 12,
+                displayColors: false,
+                callbacks: {
+                  label: function (ctx) {
+                    return ctx.parsed.y + "% selesai";
+                  },
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: "rgba(212,165,116,0.08)" },
+                ticks: {
+                  color: "#8b8a7e",
+                  callback: function (v) {
+                    return v + "%";
+                  },
+                },
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: "#8b8a7e" },
+              },
+            },
+            animation: { duration: 1000, easing: "easeOutQuart" },
+          },
+        });
+      }
+
+      // ============ CATEGORY BREAKDOWN ============
+      function renderCategoryBreakdown() {
+        var todayData = progressData[todayKey()] || {};
+        var container = document.getElementById("category-breakdown");
+        if (!container) return;
+        var html = "";
+
+        for (var cat in CATEGORY_INFO) {
+          var info = CATEGORY_INFO[cat];
+          var items = [];
+          for (var i = 0; i < amalanList.length; i++) {
+            if (amalanList[i].category === cat) items.push(amalanList[i]);
+          }
+          if (items.length === 0) {
+            html +=
+              '<div class="text-xs text-slate-400/40">Tidak ada amalan ' +
+              info.label +
+              "</div>";
+            continue;
+          }
+          var done = 0;
+          for (var di = 0; di < items.length; di++) {
+            if (todayData[items[di].id]) done++;
+          }
+          var pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+          html += "<div>";
+          html += '<div class="flex items-center justify-between mb-2">';
+          html += '<div class="flex items-center gap-2">';
+          html +=
+            '<i class="fas ' +
+            info.icon +
+            ' text-xs" style="color: ' +
+            info.text +
+            '"></i>';
+          html +=
+            '<span class="text-sm text-slate-200">' + info.label + "</span>";
+          html += "</div>";
+          html +=
+            '<span class="text-xs text-slate-300/70">' +
+            done +
+            "/" +
+            items.length +
+            "</span>";
+          html += "</div>";
+          html +=
+            '<div class="cat-progress"><div class="cat-progress-fill" style="width: ' +
+            pct +
+            '%"></div></div>';
+          html += "</div>";
+        }
+
+        container.innerHTML = html;
+      }
+
+      // ============ CALENDAR ============
+      function renderCalendar() {
+        var container = document.getElementById("calendar-grid");
+        if (!container) return;
+        var today = new Date();
+        var html = "";
+
+        for (var i = 29; i >= 0; i--) {
+          var d = new Date(today);
+          d.setDate(d.getDate() - i);
+          var key = dateKey(d);
+          var dayData = progressData[key];
+          var isToday = i === 0;
+
+          var cls = "day-dot";
+          if (isToday) cls += " today";
+
+          var pctText = "";
+          if (dayData && amalanList.length > 0) {
+            var done = 0;
+            for (var k in dayData) {
+              if (dayData[k]) {
+                for (var j = 0; j < amalanList.length; j++) {
+                  if (amalanList[j].id === k) {
+                    done++;
+                    break;
+                  }
+                }
+              }
+            }
+            var pct = done / amalanList.length;
+            pctText = Math.round(pct * 100) + "%";
+            if (!isToday) {
+              if (pct === 1) cls += " full";
+              else if (pct > 0) cls += " has-data";
+            }
+          }
+
+          html +=
+            '<div class="' +
+            cls +
+            '" title="' +
+            key +
+            " - " +
+            (pctText || "kosong") +
+            '">';
+          html +=
+            '<span class="font-semibold text-xs">' + d.getDate() + "</span>";
+          if (pctText)
+            html +=
+              '<span class="text-[9px] opacity-80">' + pctText + "</span>";
+          html += "</div>";
+        }
+
+        container.innerHTML = html;
+      }
+
+      // ============ REFLECTIONS ============
+      function setupReflections() {
+        var today = todayKey();
+        var todayReflection = reflections[today] || {
+          gratitude: "",
+          evaluation: "",
+          notes: "",
+        };
+
+        var g = document.getElementById("gratitude-input");
+        var e = document.getElementById("evaluation-input");
+        var n = document.getElementById("notes-input");
+
+        g.value = todayReflection.gratitude || "";
+        e.value = todayReflection.evaluation || "";
+        n.value = todayReflection.notes || "";
+
+        var saveTimeout = null;
+
+        function saveReflection(field, value) {
+          if (!reflections[today])
+            reflections[today] = { gratitude: "", evaluation: "", notes: "" };
+          reflections[today][field] = value;
+          clearTimeout(saveTimeout);
+          saveTimeout = setTimeout(function () {
+            saveData();
+          }, 500);
+        }
+
+        g.addEventListener("input", function (ev) {
+          saveReflection("gratitude", ev.target.value);
+        });
+        e.addEventListener("input", function (ev) {
+          saveReflection("evaluation", ev.target.value);
+        });
+        n.addEventListener("input", function (ev) {
+          saveReflection("notes", ev.target.value);
+        });
+      }
+
+      // ============ TOAST ============
+      var toastTimeout = null;
+      function showToast(title, message, type) {
+        type = type || "success";
+        var toast = document.getElementById("toast");
+        var icon = document.getElementById("toast-icon");
+        document.getElementById("toast-title").textContent = title;
+        document.getElementById("toast-message").textContent = message;
+
+        if (type === "success") {
+          icon.className = "fas fa-check-circle text-emerald-400 text-xl";
+          toast.style.borderColor = "#4ade80";
+        } else if (type === "celebrate") {
+          icon.className = "fas fa-star text-amber-400 text-xl";
+          toast.style.borderColor = "#f5c98a";
+        } else if (type === "info") {
+          icon.className = "fas fa-circle-info text-blue-400 text-xl";
+          toast.style.borderColor = "#60a5fa";
+        }
+
+        toast.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3500);
+      }
+
+      // ============ PARTICLES ============
+      function spawnParticle(originX, originY) {
+        var symbols = ["\u2726", "\u2727", "\u2605", "\u2606", "\u25C6"];
+        var particle = document.createElement("div");
+        particle.className = "particle";
+        particle.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        var startX =
+          originX !== undefined ? originX : Math.random() * window.innerWidth;
+        var startY = originY !== undefined ? originY : window.innerHeight - 50;
+
+        particle.style.left = startX + "px";
+        particle.style.top = startY + "px";
+        var colors = ["#f5c98a", "#d4a574", "#4ade80", "#86efac"];
+        particle.style.color =
+          colors[Math.floor(Math.random() * colors.length)];
+        particle.style.fontSize = 14 + Math.random() * 18 + "px";
+
+        document.body.appendChild(particle);
+        setTimeout(function () {
+          particle.remove();
+        }, 4000);
+      }
+
+      function celebrateCompletion() {
+        for (var i = 0; i < 40; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              spawnParticle(
+                Math.random() * window.innerWidth,
+                window.innerHeight,
+              );
+            }, idx * 60);
+          })(i);
+        }
+      }
+
+      // ============ CUSTOM AMALAN ============
+      function openCustomModal() {
+        document.getElementById("custom-modal").classList.remove("hidden");
+        document.getElementById("custom-name").value = "";
+        setTimeout(function () {
+          document.getElementById("custom-name").focus();
+        }, 100);
+      }
+
+      function closeCustomModal() {
+        document.getElementById("custom-modal").classList.add("hidden");
+      }
+
+      function saveCustomAmalan() {
+        var name = document.getElementById("custom-name").value.trim();
+        if (!name) {
+          showToast("Peringatan", "Nama amalan tidak boleh kosong", "info");
+          return;
+        }
+        var category = document.getElementById("custom-category").value;
+        var iconInput = document.getElementById("custom-icon").value.trim();
+        var icon = iconInput || "fa-star";
+        if (icon.indexOf("fa-") !== 0) icon = "fa-" + icon;
+        var id = "custom-" + Date.now();
+
+        amalanList.push({
+          id: id,
+          name: name,
+          category: category,
+          icon: icon,
+          custom: true,
+        });
+        saveData();
+        renderAll();
+        closeCustomModal();
+        showToast("Amalan Ditambahkan", name + " telah ditambahkan", "success");
+      }
+
+      // ============ RESET ============
+      function openResetModal() {
+        document.getElementById("reset-modal").classList.remove("hidden");
+      }
+      function closeResetModal() {
+        document.getElementById("reset-modal").classList.add("hidden");
+      }
+      function confirmReset() {
+        localStorage.removeItem("mutabaah_progress");
+        localStorage.removeItem("mutabaah_reflections");
+        localStorage.removeItem("mutabaah_amalan_list");
+        loadData();
+        setupReflections();
+        renderAll();
+        closeResetModal();
+        showToast("Data Direset", "Semua data telah dihapus", "info");
+      }
+
+      // ============ VERSE ============
+      function renderVerse() {
+        var v = getDailyVerse();
+        document.getElementById("verse-arabic").textContent = v.arabic;
+        document.getElementById("verse-translation").textContent =
+          '"' + v.translation + '"';
+        document.getElementById("verse-source").textContent = v.source;
+      }
+
+      // ============ DATES ============
+      function updateDates() {
+        document.getElementById("gregorian-date").textContent =
+          getGregorianDate();
+        document.getElementById("hijri-date").textContent = getHijriDate();
+        document.getElementById("greeting-time").textContent = getGreeting();
+      }
+
+      // ============ RENDER ALL ============
+      function renderAll() {
+        renderAmalan();
+        updateProgress();
+        updateStats();
+        renderWeeklyChart();
+        renderCategoryBreakdown();
+        renderCalendar();
+      }
+
+      // ============ INIT ============
+      function init() {
+        loadData();
+        updateDates();
+        renderVerse();
+        renderAll();
+        setupReflections();
+
+        document
+          .getElementById("reset-btn")
+          .addEventListener("click", openResetModal);
+        document
+          .getElementById("start-btn")
+          .addEventListener("click", function () {
+            document
+              .getElementById("amalan")
+              .scrollIntoView({ behavior: "smooth" });
+          });
+        document
+          .getElementById("add-amalan-btn")
+          .addEventListener("click", openCustomModal);
+
+        document
+          .getElementById("close-custom-modal")
+          .addEventListener("click", closeCustomModal);
+        document
+          .getElementById("cancel-custom-modal")
+          .addEventListener("click", closeCustomModal);
+        document
+          .getElementById("save-custom-amalan")
+          .addEventListener("click", saveCustomAmalan);
+
+        document
+          .getElementById("cancel-reset")
+          .addEventListener("click", closeResetModal);
+        document
+          .getElementById("confirm-reset")
+          .addEventListener("click", confirmReset);
+
+        document
+          .getElementById("cancel-delete")
+          .addEventListener("click", closeDeleteModal);
+        document
+          .getElementById("confirm-delete")
+          .addEventListener("click", confirmDeleteAmalan);
+
+        document
+          .getElementById("custom-modal")
+          .addEventListener("click", function (e) {
+            if (e.target.id === "custom-modal") closeCustomModal();
+          });
+        document
+          .getElementById("reset-modal")
+          .addEventListener("click", function (e) {
+            if (e.target.id === "reset-modal") closeResetModal();
+          });
+        document
+          .getElementById("delete-modal")
+          .addEventListener("click", function (e) {
+            if (e.target.id === "delete-modal") closeDeleteModal();
+          });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeCustomModal();
+            closeResetModal();
+            closeDeleteModal();
+          }
+        });
+
+        setInterval(updateDates, 60000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    </script>
+  </body>
+</html>
